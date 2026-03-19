@@ -1,0 +1,39 @@
+ingestion:
+  watch_path: "./data"
+  file_pattern: "*.log"
+  poll_interval_seconds: 2
+
+detection:
+  zscore_threshold: 3.0
+  iqr_multiplier: 1.5
+  isolation_forest:
+    contamination: 0.05
+    n_estimators: 100
+    random_state: 42
+  min_samples_for_ml: 50
+  error_rate_threshold: 0.2   # alert if >20% error rate in window
+  latency_spike_multiplier: 5 # alert if latency > 5x rolling median
+
+alerting:
+  enabled: true
+  channels:
+    console: true
+    webhook:
+      enabled: false
+      url: "https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK"
+    email:
+      enabled: false
+      smtp_host: "smtp.gmail.com"
+      smtp_port: 587
+      sender: "alerts@example.com"
+      recipients:
+        - "oncall@example.com"
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  enabled: true
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
